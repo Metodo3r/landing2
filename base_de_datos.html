@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base de Datos - Formulario Ruleta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .filter-group label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .filter-group input, .filter-group select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        /* Debug styles */
+        .debug-info {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Base de Datos - Formulario Ruleta</h1>
+            <p>Visualización de datos recolectados</p>
+        </div>
+
+        <!-- Debug Info (temporal) -->
+        <div class="debug-info" id="debugInfo">
+            <strong>Debug:</strong> <span id="debugText">Cargando...</span>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalEntries">0</h3>
+                <p>Total Registros</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="todayEntries">0</h3>
+                <p>Registros Hoy</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalPrizes">0</h3>
+                <p>Premios Ganados</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="conversionRate">0%</h3>
+                <p>Tasa de Conversión</p>
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="actions">
+            <button class="btn btn-primary" onclick="refreshData()">Actualizar Datos</button>
+            <button class="btn btn-success" onclick="exportToCSV()">Exportar CSV</button>
+            <button class="btn btn-danger" onclick="clearData()">Limpiar Datos</button>
+            <button class="btn btn-primary" onclick="testAddData()">Test: Agregar Dato</button>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="dateFilter">Fecha:</label>
+                <input type="date" id="dateFilter" onchange="applyFilters()">
+            </div>
+            <div class="filter-group">
+                <label for="prizeFilter">Premio:</label>
+                <select id="prizeFilter" onchange="applyFilters()">
+                    <option value="">Todos los premios</option>
+                    <option value="descuento50">50% Descuento (💎)</option>
+                    <option value="descuento30">30% Descuento (🔥)</option>
+                    <option value="descuento20">20% Descuento (🎨)</option>
+                    <option value="descuento10">10% Descuento (🌟)</option>
+                    <option value="sinPremio">Sin Premio (🎭)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="phoneFilter">Teléfono:</label>
+                <input type="text" id="phoneFilter" placeholder="Buscar por teléfono..." oninput="applyFilters()">
+            </div>
+        </div>
+
+        <!-- Tabla de datos -->
+        <div class="table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Fecha/Hora</th>
+                        <th>Teléfono</th>
+                        <th>Premio Ganado</th>
+                        <th>IP</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTableBody">
+                    <!-- Los datos se cargarán aquí dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <h3>No hay datos disponibles</h3>
+            <p>Los datos del formulario aparecerán aquí cuando los usuarios participen en la ruleta.</p>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let allData = [];
+        let filteredData = [];
+
+        // Función para debug
+        function updateDebugInfo(message) {
+            const debugText = document.getElementById('debugText');
+            if (debugText) {
+                debugText.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            }
+            console.log('🔍 DEBUG:', message);
+        }
+
+        // Reemplazar la clase FormDataManager existente con esta nueva versión
+        class FormDataManager {
+            constructor() {
+                this.apiUrl = 'php/api.php';
+                this.loadData();
+            }
+
+            // Cargar datos desde la base de datos
+            async loadData() {
+                updateDebugInfo('Cargando datos desde la base de datos...');
+                
+                try {
+                    const response = await fetch(this.apiUrl);
+                    const data = await response.json();
+                    
+                    allData = Array.isArray(data) ? data.map(record => ({
+                        id: record.id,
+                        timestamp: record.fecha_registro,
+                        name: record.nombre,
+                        email: record.email,
+                        phone: record.telefono,
+                        prize: record.premio,
+                        status: record.estado,
+                        emoji: record.emoji,
+                        discount: record.descuento
+                    })) : [];
+                    
+                    filteredData = [...allData];
+                    
+                    updateDebugInfo(`Datos cargados desde DB: ${allData.length} registros`);
+                    console.log('📊 Datos desde DB:', allData);
+                    
+                    await this.loadStats();
+                    this.updateDisplay();
+                } catch (error) {
+                    updateDebugInfo(`Error al cargar datos: ${error.message}`);
+                    console.error('Error:', error);
+                    // Fallback a localStorage si falla la BD
+                    this.loadDataFromStorage();
+                }
+            }
+
+            // Cargar estadísticas desde la base de datos
+            async loadStats() {
+                try {
+                    const response = await fetch(`${this.apiUrl}?action=stats`);
+                    const stats = await response.json();
+                    
+                    document.getElementById('totalEntries').textContent = stats.total || 0;
+                    document.getElementById('todayEntries').textContent = stats.hoy || 0;
+                    document.getElementById('totalPrizes').textContent = stats.premios || 0;
+                    document.getElementById('conversionRate').textContent = (stats.conversion || 0) + '%';
+                } catch (error) {
+                    console.error('Error loading stats:', error);
+                    this.updateStats(); // Fallback al método anterior
+                }
+            }
+
+            // Agregar nuevo registro a la base de datos
+            async addEntry(formData) {
+                updateDebugInfo(`Guardando nuevo registro en la base de datos...`);
+                
+                try {
+                    const response = await fetch(this.apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        updateDebugInfo(`Registro guardado correctamente en DB. ID: ${result.id}`);
+                        // Recargar datos desde la base de datos
+                        await this.loadData();
+                    } else {
+                        updateDebugInfo(`Error al guardar en DB: ${result.message}`);
+                        console.error('Error saving to DB:', result.message);
+                    }
+                } catch (error) {
+                    updateDebugInfo(`Error de conexión con DB: ${error.message}`);
+                    console.error('Database connection error:', error);
+                    // Fallback a localStorage
+                    this.addEntryToStorage(formData);
+                }
+            }
+
+            // Eliminar entrada de la base de datos
+            async deleteEntry(id) {
+                if (confirm('¿Estás seguro de que quieres eliminar este registro?')) {
+                    updateDebugInfo(`Eliminando registro ID: ${id} de la base de datos`);
+                    
+                    try {
+                        const response = await fetch(this.apiUrl, {
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({id: id})
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.success) {
+                            updateDebugInfo('Registro eliminado correctamente de la DB');
+                            await this.loadData(); // Recargar datos
+                        } else {
+                            updateDebugInfo('Error al eliminar registro de la DB');
+                        }
+                    } catch (error) {
+                        updateDebugInfo(`Error al eliminar: ${error.message}`);
+                        console.error('Error deleting from DB:', error);
+                    }
+                }
+            }
+
+            // Fallback a localStorage si falla la BD
+            loadDataFromStorage() {
+                const storageKey = 'roulette_form_data';
+                const storedData = localStorage.getItem(storageKey);
+                allData = storedData ? JSON.parse(storedData) : [];
+                filteredData = [...allData];
+                updateDebugInfo(`Fallback: ${allData.length} registros desde localStorage`);
+                this.updateDisplay();
+            }
+
+            // Fallback para agregar a localStorage
+            addEntryToStorage(formData) {
+                const entry = {
+                    id: Date.now() + Math.random(),
+                    timestamp: new Date().toISOString(),
+                    name: formData.name || 'Participante Ruleta',
+                    email: formData.email || 'N/A',
+                    phone: formData.phone || 'N/A',
+                    prize: formData.prize || 'sinPremio',
+                    status: 'nuevo',
+                    emoji: formData.emoji || '',
+                    discount: formData.discount || '',
+                    ...formData
+                };
+
+                allData.unshift(entry);
+                localStorage.setItem('roulette_form_data', JSON.stringify(allData));
+                filteredData = [...allData];
+                this.updateDisplay();
+                updateDebugInfo('Registro guardado en localStorage como fallback');
+            }
+
+            // Actualizar visualización
+            updateDisplay() {
+                this.updateStats();
+                this.renderTable();
+            }
+
+            // Actualizar estadísticas
+            updateStats() {
+                // Solo actualizar si no tenemos datos de la BD
+                if (!document.getElementById('totalEntries').textContent || document.getElementById('totalEntries').textContent === '0') {
+                    const total = allData.length;
+                    const today = this.getTodayEntries();
+                    const prizes = allData.filter(entry => entry.prize !== 'sinPremio').length;
+                    const conversion = total > 0 ? Math.round((prizes / total) * 100) : 0;
+
+                    document.getElementById('totalEntries').textContent = total;
+                    document.getElementById('todayEntries').textContent = today;
+                    document.getElementById('totalPrizes').textContent = prizes;
+                    document.getElementById('conversionRate').textContent = conversion + '%';
+                }
+            }
+
+            // Obtener entradas de hoy
+            getTodayEntries() {
+                const today = new Date().toDateString();
+                return allData.filter(entry => 
+                    new Date(entry.timestamp).toDateString() === today
+                ).length;
+            }
+
+            // Renderizar tabla
+            renderTable() {
+                const tbody = document.getElementById('dataTableBody');
+                const emptyState = document.getElementById('emptyState');
+
+                if (filteredData.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 20px;">No hay datos para mostrar</td></tr>';
+                    emptyState.style.display = allData.length === 0 ? 'block' : 'none';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                
+                const rows = filteredData.map(entry => this.createTableRow(entry)).join('');
+                tbody.innerHTML = rows;
+            }
+
+            // Crear fila de tabla - CORREGIDA PARA EL ORDEN CORRECTO
+            createTableRow(entry) {
+                // Usar los nombres de columna correctos según tu estructura de BD
+                const date = new Date(entry.fecha_registro || entry.timestamp).toLocaleString('es-ES');
+                const prizeText = this.getPrizeText(entry.premio || entry.prize);
+                const phone = entry.telefono || entry.phone || 'N/A';
+                const emoji = entry.emoji || '';
+
+                return `
+                    <tr>
+                        <td>${date}</td>
+                        <td><strong>${phone}</strong></td>
+                        <td>${emoji} ${prizeText}</td>
+                        <td>${entry.ip_address || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="dataManager.deleteEntry('${entry.id}')">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            // Obtener texto del premio - ACTUALIZADO PARA EMOJIS
+            getPrizeText(prize) {
+                const prizes = {
+                    'descuento50': '💎 50% Descuento',
+                    'descuento30': '🔥 30% Descuento',
+                    'descuento20': '🎨 20% Descuento',
+                    'descuento10': '🌟 10% Descuento',
+                    'sinPremio': '🎭 Sin Premio'
+                };
+                return prizes[prize] || prize || 'Premio no especificado';
+            }
+
+            // Exportar a CSV
+            async exportToCSV() {
+                if (allData.length === 0) {
+                    alert('No hay datos para exportar');
+                    return;
+                }
+
+                const headers = ['Fecha/Hora', 'Nombre', 'Email', 'Teléfono', 'Premio', 'Estado'];
+                const csvContent = [
+                    headers.join(','),
+                    ...allData.map(entry => [
+                        `"${new Date(entry.timestamp).toLocaleString('es-ES')}"`,
+                        `"${entry.name || 'N/A'}"`,
+                        `"${entry.email || 'N/A'}"`,
+                        `"${entry.phone || 'N/A'}"`,
+                        `"${this.getPrizeText(entry.prize)}"`,
+                        `"${entry.status || 'nuevo'}"`
+                    ].join(','))
+                ].join('\n');
+
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `ruleta_datos_${new Date().toISOString().split('T')[0]}.csv`;
+                link.click();
+            }
+
+            // Limpiar todos los datos
+            async clearData() {
+                if (confirm('¿Estás seguro de que quieres eliminar todos los datos? Esta acción no se puede deshacer.')) {
+                    // Implementar limpieza de la base de datos si es necesario
+                    updateDebugInfo('Función de limpiar datos no implementada para BD');
+                    alert('Funcionalidad no implementada para base de datos. Use phpMyAdmin para limpiar la tabla.');
+                }
+            }
+        }
+
+        // Inicializar manager
+        const dataManager = new FormDataManager();
+
+        // Funciones de filtrado - ARREGLADO
+        function applyFilters() {
+            updateDebugInfo('Aplicando filtros...');
+            
+            const dateFilter = document.getElementById('dateFilter').value;
+            const prizeFilter = document.getElementById('prizeFilter').value;
+            const phoneFilter = document.getElementById('phoneFilter').value.toLowerCase().trim();
+
+            console.log('🔍 Filtros aplicados:', { dateFilter, prizeFilter, phoneFilter });
+
+            filteredData = allData.filter(entry => {
+                // Filtro por fecha
+                if (dateFilter) {
+                    const entryDate = new Date(entry.timestamp).toISOString().split('T')[0];
+                    if (entryDate !== dateFilter) {
+                        console.log(`Registro filtrado por fecha: ${entryDate} !== ${dateFilter}`);
+                        return false;
+                    }
+                }
+
+                // Filtro por premio
+                if (prizeFilter && entry.prize !== prizeFilter) {
+                    console.log(`Registro filtrado por premio: ${entry.prize} !== ${prizeFilter}`);
+                    return false;
+                }
+
+                // Filtro por teléfono
+                if (phoneFilter && entry.phone && !entry.phone.toLowerCase().includes(phoneFilter)) {
+                    console.log(`Registro filtrado por teléfono: ${entry.phone} no contiene ${phoneFilter}`);
+                    return false;
+                }
+
+                return true;
+            });
+
+            updateDebugInfo(`Filtros aplicados: ${filteredData.length} de ${allData.length} registros`);
+            dataManager.renderTable(); // Solo renderizar, no updateDisplay completo
+        }
+
+        // Limpiar filtros
+        function clearFilters() {
+            document.getElementById('dateFilter').value = '';
+            document.getElementById('prizeFilter').value = '';
+            document.getElementById('phoneFilter').value = '';
+            filteredData = [...allData];
+            dataManager.renderTable();
+            updateDebugInfo('Filtros limpiados');
+        }
+
+        // Funciones globales
+        async function refreshData() {
+            updateDebugInfo('Refrescando datos manualmente...');
+            await dataManager.loadData();
+            alert('Datos actualizados correctamente');
+        }
+
+        function exportToCSV() {
+            dataManager.exportToCSV();
+        }
+
+        function clearData() {
+            dataManager.clearData();
+        }
+
+        // Función de prueba
+        function testAddData() {
+            const testData = {
+                name: 'Test Usuario ' + Math.floor(Math.random() * 1000),
+                email: 'test@example.com',
+                phone: '+54' + Math.floor(Math.random() * 1000000000),
+                prize: ['descuento30', 'descuento20', 'descuento10', 'descuento50', 'sinPremio'][Math.floor(Math.random() * 5)],
+                emoji: '🔥',
+                discount: '30% Descuento'
+            };
+            
+            updateDebugInfo('Agregando dato de prueba...');
+            dataManager.addEntry(testData);
+        }
+
+        // Función global para recibir datos del formulario de la ruleta
+        window.receiveFormData = function(formData) {
+            updateDebugInfo('Datos recibidos desde la ruleta');
+            console.log('📥 Datos recibidos:', formData);
+            dataManager.addEntry(formData);
+        };
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDebugInfo('Página cargada, inicializando...');
+            // dataManager ya se inicializa arriba, no necesitamos cargarlo de nuevo
+        });
+    </script>
+</body>
+</html>

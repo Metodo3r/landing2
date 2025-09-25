@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu compra! - Método 3R</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#7B2FF7',
+                        'primary-light': '#9F5AFF',
+                        'lilac': '#E6D7FF',
+                        'soft-pink': '#F8E8FF',
+                        'violet-light': '#DDD6FE'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ...Llamado a Estilos... -->
+<link rel="stylesheet" href="styles.css">
+<!-- ...código existente... -->
+
+ <!-- Pixel de seguimiento Meta/Facebook: Evento de pago completado (Purchase) -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1619537798963946'); // Reemplaza con tu ID real
+  fbq('track', 'Purchase', {
+    value: 39200, // Reemplaza con el valor real de la compra
+    currency: 'COP' // Cambia la moneda si es necesario
+  });
+</script>
+<noscript>
+
+  <img height="1" width="1" style="display:none"
+       src="https://www.facebook.com/tr?id=1619537798963946&ev=Purchase&noscript=1"/>
+</noscript>
+<!-- Fin Pixel de seguimiento -->
+</head>
+
+<body class="bg-white text-gray-800">
+
+    <!-- Header con confirmación -->
+    <section class="gradient-bg py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 success-check">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-bold text-primary mb-4">
+                    ¡Felicidades! 🎉
+                </h1>
+                <p class="text-2xl text-gray-700 mb-6">
+                    Tu compra se ha procesado exitosamente
+                </p>
+                <p class="text-lg text-gray-600">
+                    Ya tienes acceso completo al <strong>Método 3R</strong> y todos los bonuses
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acceso a descargas -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">Accede a tus descargas</h2>
+                <p class="text-lg text-gray-600">Todo tu contenido está listo para descargar</p>
+            </div>
+
+            <!-- Solo botón principal de descarga -->
+            <div class="max-w-2xl mx-auto mb-12">
+                <div class="bg-gradient-to-r from-primary to-primary-light p-8 rounded-3xl text-white text-center card-shadow pulse-animation">
+                    <div class="text-5xl mb-4">📁</div>
+                    <h3 class="text-2xl font-bold mb-4">Carpeta Completa de Descargas</h3>
+                    <p class="text-lg mb-6 opacity-90">Accede a todos tus archivos en un solo lugar</p>
+                    <a href="https://drive.google.com/drive/folders/1Wc0KeIuvu_cNQ94pc8cfVa8wKtY-7NUF?usp=sharing" target="_blank" class="inline-block">
+                        <button class="bg-white text-primary hover:bg-gray-100 font-bold py-4 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Descargar Todo Ahora
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información importante -->
+    <section class="py-16 px-4 gradient-bg">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white p-8 rounded-2xl card-shadow">
+                <h3 class="text-2xl font-bold text-primary mb-6 text-center">Información importante</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-primary text-2xl">📧</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Revisa tu email</h4>
+                            <p class="text-gray-600">También hemos enviado los enlaces de descarga a tu correo electrónico.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="text-primary text-2xl">💾</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Guarda tus archivos</h4>
+                            <p class="text-gray-600">Recomendamos descargar y guardar todos los archivos en tu dispositivo.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="text-primary text-2xl">🔄</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Acceso ilimitado</h4>
+                            <p class="text-gray-600">Puedes descargar los archivos las veces que necesites.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="text-primary text-2xl">🛡️</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Garantía activa</h4>
+                            <p class="text-gray-600">Recuerda que tienes 7 días de garantía de satisfacción.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Primeros pasos -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Tus primeros pasos</h2>
+            <div class="space-y-6">
+                <div class="flex items-center space-x-6 bg-soft-pink p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Descarga todos los archivos</h3>
+                        <p class="text-gray-600">Guárdalos en una carpeta fácil de encontrar en tu dispositivo.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6 bg-lilac p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Lee la introducción del ebook</h3>
+                        <p class="text-gray-600">Familiarízate con el método antes de comenzar la práctica.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6 bg-violet-light p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Programa tu primera sesión</h3>
+                        <p class="text-gray-600">Elige un momento del día para dedicar 10 minutos a tu bienestar.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6 bg-soft-pink p-6 rounded-2xl">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">4</div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Usa el calendario de 21 días</h3>
+                        <p class="text-gray-600">Marca cada día que practiques para crear el hábito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer motivacional -->
+    <section class="py-16 px-4 bg-primary text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl font-bold mb-4">¡Tu transformación comienza ahora! ✨</h2>
+            <p class="text-lg opacity-90 mb-6">
+                Recuerda: cada día que practiques el Método 3R es un paso más hacia la calma que mereces.
+            </p>
+            <p class="text-sm opacity-75">
+                Gracias por confiar en nosotros para acompañarte en este camino hacia tu bienestar.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Animación de entrada para elementos
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.hover-lift');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(20px)';
+                    element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    
+                    setTimeout(() => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

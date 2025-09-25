@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba - Ruleta de la Suerte</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/wheel.css">
+    <style>
+        .primary { background-color: #7B2FF7; }
+        .primary-light { background-color: #9b59b6; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-md mx-auto bg-white rounded-lg shadow-lg p-8 text-center">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">
+            Prueba de la Ruleta de la Suerte
+        </h1>
+        
+        <p class="text-gray-600 mb-6">
+            Haz clic en el botón para probar la funcionalidad completa de la ruleta.
+        </p>
+        
+        <!-- Botón principal -->
+        <button onclick="openLuckyWheel()" class="open-wheel-btn bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg mb-4 w-full">
+            🎯 ¡Abrir Ruleta de la Suerte!
+        </button>
+        
+        <!-- Información de prueba -->
+        <div class="bg-gray-50 p-4 rounded-lg text-sm text-gray-600">
+            <h3 class="font-semibold mb-2">Información de prueba actualizada:</h3>
+            <ul class="text-left space-y-1">
+                <li>• Usa cualquier teléfono válido para probar</li>
+                <li>• Cada teléfono solo puede jugar una vez</li>
+                <li>• ✅ <strong>NUEVO:</strong> La ruleta ahora desacelera gradualmente</li>
+                <li>• ✅ <strong>NUEVO:</strong> El resultado coincide 100% con el segmento</li>
+                <li>• 🔍 Abre F12 → Console para ver logs detallados</li>
+            </ul>
+        </div>
+        
+        <!-- Estadísticas -->
+        <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+            <button onclick="showStats()" class="text-blue-600 hover:text-blue-800 font-semibold">
+                Ver Estadísticas
+            </button>
+            <div id="stats" class="hidden mt-2 text-sm text-gray-700"></div>
+        </div>
+        
+        <!-- Reset para pruebas -->
+        <div class="mt-4">
+            <button onclick="resetWheel()" class="text-red-600 hover:text-red-800 text-sm underline">
+                Resetear datos de prueba
+            </button>
+        </div>
+    </div>
+
+    <!-- Meta Pixel simulado para pruebas -->
+    <script>
+        window.fbq = window.fbq || function() {
+            console.log('Meta Pixel Event:', arguments[0], arguments[1] || '');
+        };
+    </script>
+    
+    <script src="js/wheel.js"></script>
+    
+    <script>
+        // Funciones adicionales para la página de prueba
+        function showStats() {
+            const stats = window.getWheelStats();
+            const statsDiv = document.getElementById('stats');
+            
+            statsDiv.innerHTML = `
+                <div class="text-left">
+                    <strong>Estadísticas actuales:</strong><br>
+                    • Total teléfonos: ${stats.totalPhones}<br>
+                    • Teléfonos que jugaron: ${stats.playedPhones}<br>
+                    • Tasa de conversión: ${stats.conversionRate}
+                </div>
+            `;
+            
+            statsDiv.classList.remove('hidden');
+        }
+        
+        function resetWheel() {
+            if (confirm('¿Estás seguro de que quieres resetear todos los datos de prueba?')) {
+                localStorage.removeItem('wheelPhones');
+                localStorage.removeItem('wheelPlayedPhones');
+                alert('Datos reseteados. Ahora puedes probar con cualquier teléfono nuevamente.');
+                
+                // Actualizar stats si están visibles
+                const statsDiv = document.getElementById('stats');
+                if (!statsDiv.classList.contains('hidden')) {
+                    showStats();
+                }
+            }
+        }
+        
+        // Mostrar mensaje de bienvenida
+        console.log('=== PRUEBA DE RULETA DE LA SUERTE ===');
+        console.log('La ruleta está lista para probar.');
+        console.log('Abre las herramientas de desarrollo para ver los logs.');
+        console.log('Usa getWheelStats() para ver estadísticas.');
+        console.log('========================================');
+    </script>
+</body>
+</html>

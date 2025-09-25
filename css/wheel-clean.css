@@ -1,0 +1,444 @@
+/* === RULETA DE LA SUERTE - ESTILOS === */
+
+/* Variables CSS para fácil personalización */
+:root {
+    --primary-purple: #7B2FF7;
+    --dark-purple: #800080;
+    --segment-1: #FF6B6B;
+    --segment-2: #4ECDC4;
+    --segment-3: #45B7D1;
+    --segment-4: #96CEB4;
+    --segment-5: #FECA57;
+    --overlay-bg: rgba(0, 0, 0, 0.9);
+    --popup-bg: #ffffff;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+}
+
+/* === OVERLAY Y POPUP PRINCIPAL === */
+.wheel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.wheel-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.wheel-popup {
+    background: var(--popup-bg);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 600px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.wheel-overlay.active .wheel-popup {
+    transform: scale(1);
+}
+
+/* === BOTÓN DE CERRAR === */
+.wheel-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #999;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.wheel-close:hover {
+    background: #f5f5f5;
+    color: var(--dark-purple);
+}
+
+/* === FORMULARIO DE EMAIL === */
+.email-form {
+    margin-bottom: 30px;
+}
+
+.email-form h2 {
+    color: var(--primary-purple);
+    margin-bottom: 15px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.email-form p {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.email-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.email-input:focus {
+    outline: none;
+    border-color: var(--primary-purple);
+}
+
+.email-input.error {
+    border-color: #ff4757;
+}
+
+.submit-email-btn {
+    background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+    color: var(--text-light);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    width: 100%;
+}
+
+.submit-email-btn:hover {
+    transform: translateY(-2px);
+}
+
+.submit-email-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: #ff4757;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* === CONTENEDOR DE LA RULETA === */
+.wheel-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.wheel-container.active {
+    display: flex;
+}
+
+.wheel-title {
+    color: var(--primary-purple);
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.wheel-subtitle {
+    color: var(--text-dark);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* === RULETA === */
+.wheel-game {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    border: 8px solid var(--dark-purple);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* === SEGMENTOS DE LA RULETA === */
+.wheel-segment {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--text-light);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    border-right: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.segment-0 {
+    background: var(--segment-1);
+    transform: rotate(0deg);
+}
+
+.segment-1 {
+    background: var(--segment-2);
+    transform: rotate(72deg);
+}
+
+.segment-2 {
+    background: var(--segment-3);
+    transform: rotate(144deg);
+}
+
+.segment-3 {
+    background: var(--segment-4);
+    transform: rotate(216deg);
+}
+
+.segment-4 {
+    background: var(--segment-5);
+    transform: rotate(288deg);
+}
+
+.segment-text {
+    position: absolute;
+    top: 35%;
+    left: 25%;
+    transform: rotate(-36deg);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* === PUNTERO === */
+.wheel-pointer {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid var(--dark-purple);
+    z-index: 10;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* === BOTÓN DE ACCIÓN === */
+.wheel-action-btn {
+    background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+    color: var(--text-light);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.wheel-action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(123, 47, 247, 0.3);
+}
+
+.wheel-action-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* === RESULTADO === */
+.wheel-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    border: 2px solid var(--primary-purple);
+    display: none;
+}
+
+.wheel-result.show {
+    display: block;
+    animation: resultShow 0.5s ease forwards;
+}
+
+@keyframes resultShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-purple);
+    margin-bottom: 10px;
+}
+
+.result-discount {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--dark-purple);
+    margin: 15px 0;
+}
+
+.result-message {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+/* === ANIMACIONES === */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.wheel.spinning {
+    animation: spin 0.5s linear infinite;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .wheel-popup {
+        padding: 20px;
+        margin: 20px;
+        width: calc(100vw - 40px);
+    }
+
+    .wheel-game {
+        width: 250px;
+        height: 250px;
+    }
+
+    .wheel-title {
+        font-size: 24px;
+    }
+
+    .wheel-subtitle {
+        font-size: 14px;
+    }
+
+    .segment-text {
+        font-size: 14px;
+    }
+
+    .wheel-action-btn {
+        padding: 12px 30px;
+        font-size: 16px;
+        min-width: 180px;
+    }
+
+    .result-discount {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wheel-popup {
+        padding: 15px;
+        margin: 10px;
+        width: calc(100vw - 20px);
+    }
+
+    .wheel-game {
+        width: 200px;
+        height: 200px;
+    }
+
+    .wheel-title {
+        font-size: 20px;
+    }
+
+    .segment-text {
+        font-size: 12px;
+        left: 30%;
+    }
+
+    .wheel-pointer {
+        border-left-width: 12px;
+        border-right-width: 12px;
+        border-top-width: 20px;
+    }
+
+    .email-form h2 {
+        font-size: 20px;
+    }
+
+    .email-input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .submit-email-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+/* === ESTADO DE CARGA === */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-purple);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}

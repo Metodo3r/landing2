@@ -1,0 +1,119 @@
+/* Fuente principal para todo el sitio */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Fuente para el body */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Fondo degradado para secciones destacadas */
+.gradient-bg {
+    background: linear-gradient(135deg, #F8E8FF 0%, #E6D7FF 100%);
+}
+
+/* Sombra para tarjetas y bloques */
+.card-shadow {
+    box-shadow: 0 10px 25px rgba(123, 47, 247, 0.1);
+}
+
+/* Efecto de elevación al pasar el mouse */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(123, 47, 247, 0.15);
+}
+
+/* Estilos para el acordeón de preguntas frecuentes */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+.accordion-content.active {
+    max-height: 200px;
+}
+
+/* --------------------------------------------------------------------------
+   Estilos específicos para la página de gracias (gracias.html)
+   --------------------------------------------------------------------------- */
+
+   /* Fuente principal para todo el sitio */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Fuente para el body */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Fondo degradado para secciones destacadas */
+.gradient-bg {
+    background: linear-gradient(135deg, #F8E8FF 0%, #E6D7FF 100%);
+}
+
+/* Sombra para tarjetas y bloques */
+.card-shadow {
+    box-shadow: 0 10px 25px rgba(123, 47, 247, 0.1);
+}
+
+/* Efecto de elevación al pasar el mouse */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(123, 47, 247, 0.15);
+}
+
+/* Animación de pulso para destacar botones o bloques */
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Animación de check de éxito */
+.success-check {
+    animation: checkmark 0.6s ease-in-out;
+}
+@keyframes checkmark {
+    0% { transform: scale(0) rotate(45deg); }
+    50% { transform: scale(1.2) rotate(45deg); }
+    100% { transform: scale(1) rotate(45deg); }
+}
+
+/* Animación de flotación para el mockup */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.floating-animation {
+    animation: floating 3s ease-in-out infinite;
+}
+
+
+/* Contenedor uniforme para los videos */
+.testimonio-video {
+  width: 100%;
+  height: 400px; /* 🔥 Ajusta este valor a tu gusto */
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* El iframe siempre se estira a ocupar el espacio */
+.testimonio-video iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

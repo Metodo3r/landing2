@@ -1,0 +1,103 @@
+<!-- POPUP DE LA RULETA DE LA SUERTE -->
+<!-- Incluir este HTML antes del cierre de </body> -->
+
+<div id="wheelOverlay" class="wheel-overlay">
+    <div class="wheel-popup">
+        <button class="wheel-close" aria-label="Cerrar">&times;</button>
+        
+        <!-- Formulario de Teléfono -->
+        <div class="phone-form">
+            <h2>🎯 ¡Gira y Gana tu Descuento!</h2>
+            <p>Ingresa tu teléfono para participar en la ruleta y obtener hasta un <strong>50% de descuento</strong> en el Método 3R.</p>
+            <form id="phoneForm">
+                <input type="tel" id="phoneInput" class="phone-input" 
+                       placeholder="+54 9 11 1234-5678" required>
+                <button type="submit" class="submit-phone-btn">
+                    Participar en la Ruleta
+                </button>
+                <div class="error-message"></div>
+            </form>
+        </div>
+        
+        <!-- Contenedor de la Ruleta -->
+        <div class="wheel-container">
+            <h2 class="wheel-title">¡Gira la Ruleta de la Suerte!</h2>
+            <p class="wheel-subtitle">Presiona "Detener" cuando quieras para descubrir tu descuento</p>
+            
+            <div class="wheel-game">
+                <div class="wheel-pointer"></div>
+                <div class="wheel" id="wheelCircle">
+                    <!-- Los segmentos se generarán dinámicamente -->
+                    <div class="wheel-segment segment-0">
+                        <div class="segment-text">0%</div>
+                    </div>
+                    <div class="wheel-segment segment-1">
+                        <div class="segment-text">10%</div>
+                    </div>
+                    <div class="wheel-segment segment-2">
+                        <div class="segment-text">20%</div>
+                    </div>
+                    <div class="wheel-segment segment-3">
+                        <div class="segment-text">30%</div>
+                    </div>
+                    <div class="wheel-segment segment-4">
+                        <div class="segment-text">50%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="wheel-action-btn">Detener</button>
+            
+            <!-- Resultado -->
+            <div class="wheel-result">
+                <div class="result-title">¡Tu descuento es:</div>
+                <div class="result-discount">0%</div>
+                <div class="result-message">Mensaje del resultado</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTONES PARA ABRIR LA RULETA -->
+<!-- Usar estos ejemplos en tu página donde necesites botones -->
+
+<!-- Botón principal -->
+<button onclick="openLuckyWheel()" class="open-wheel-btn bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white font-semibold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+    🎯 ¡Gira y Gana Descuento!
+</button>
+
+<!-- Botón alternativo -->
+<button onclick="openLuckyWheel()" class="open-wheel-btn bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+    🎲 ¿Prefieres probar suerte? ¡Gira por tu descuento!
+</button>
+
+<!-- Botón simple -->
+<button onclick="openLuckyWheel()" class="open-wheel-btn">
+    Participar en la Ruleta
+</button>
+
+<!-- ARCHIVOS REQUERIDOS -->
+<!-- 
+En el <head> de tu HTML incluir:
+<link rel="stylesheet" href="css/wheel.css">
+
+Antes del cierre de </body> incluir:
+<script src="js/wheel.js"></script>
+-->
+
+<!-- PIXEL DE META ADS (OPCIONAL) -->
+<!-- Si usas Meta Ads, incluir el pixel antes de los scripts: -->
+<!--
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'TU_PIXEL_ID_AQUI'); 
+fbq('track', 'PageView');
+</script>
+-->
